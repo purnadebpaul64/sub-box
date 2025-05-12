@@ -1,4 +1,5 @@
 import React from "react";
+import Slider from "./Slider";
 
 const HeroSection = () => {
   return (
@@ -13,6 +14,9 @@ const HeroSection = () => {
       <button className="btn rounded-full bg-primary text-base-100 font-semibold">
         Explore The Boxes
       </button>
+      <div>
+        <Slider></Slider>
+      </div>
     </div>
   );
 };

@@ -4,8 +4,7 @@ import HeroSection from "../Components/HeroSection";
 
 const HomePage = () => {
   return (
-    <div className="w-11/12 mx-auto">
-      <Navbar></Navbar>
+    <div>
       <HeroSection></HeroSection>
     </div>
   );

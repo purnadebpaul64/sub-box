@@ -1,0 +1,130 @@
+[
+  {
+    "id": 1,
+    "name": "Smart Home Box",
+    "thumbnail": "https://i.ibb.co/9mCXKSMc/1.png",
+    "banner": "https://i.ibb.co/9mCXKSMc/1.png",
+    "frequency": "Yearly",
+    "price": 199.99,
+    "description": "Transform your home into a smart home with curated smart devices, home automation products, and IoT gadgets.",
+    "tech_category": "Smart Home",
+    "features": [
+      "Smart Home Devices",
+      "Home Automation Tools",
+      "Cutting-edge IoT Gadgets"
+    ],
+    "subscription_benefits": [
+      "Discount on Future Smart Home Purchases",
+      "Exclusive Smart Home Tutorials",
+      "Early Access to Product Releases"
+    ],
+    "ratings": 4.8,
+    "number_of_reviews": 315
+  },
+  {
+    "id": 2,
+    "name": "Gourmet Snack Box",
+    "thumbnail": "https://i.ibb.co/zHNzw8Hg/2.png",
+    "banner": "https://i.ibb.co/zHNzw8Hg/2.png",
+    "frequency": "Monthly",
+    "price": 29.99,
+    "description": "Discover gourmet snacks from around the world delivered straight to your door every month.",
+    "tech_category": "Food & Snacks",
+    "features": [
+      "International Treats",
+      "Healthy Snack Options",
+      "Exclusive Taste Surprises"
+    ],
+    "subscription_benefits": [
+      "Free Samples in Every Box",
+      "Access to New Snack Launches",
+      "Loyalty Reward Points"
+    ],
+    "ratings": 4.6,
+    "number_of_reviews": 420
+  },
+  {
+    "id": 3,
+    "name": "Fitness Essentials Box",
+    "thumbnail": "https://i.ibb.co/Q3hT3kkZ/3.png",
+    "banner": "https://i.ibb.co/Q3hT3kkZ/3.png",
+    "frequency": "Quarterly",
+    "price": 59.99,
+    "description": "Stay fit and motivated with workout gear, nutrition samples, and wellness tools tailored to your goals.",
+    "tech_category": "Fitness",
+    "features": [
+      "Home Workout Equipment",
+      "Nutritional Products",
+      "Fitness Apparel"
+    ],
+    "subscription_benefits": [
+      "Trainer Tips & Online Guides",
+      "Access to Fitness Challenges",
+      "Exclusive Discounts on Fitness Brands"
+    ],
+    "ratings": 4.7,
+    "number_of_reviews": 278
+  },
+  {
+    "id": 4,
+    "name": "Tech Gadget Box",
+    "thumbnail": "https://i.ibb.co/0yXdZyTd/4.png",
+    "banner": "https://i.ibb.co/0yXdZyTd/4.png",
+    "frequency": "Monthly",
+    "price": 49.99,
+    "description": "Explore the coolest new gadgets, accessories, and tools from the world of tech innovation.",
+    "tech_category": "Technology",
+    "features": ["Innovative Gadgets", "Mobile Accessories", "Wearable Tech"],
+    "subscription_benefits": [
+      "First Access to Beta Products",
+      "Tech Tips Newsletter",
+      "VIP Discounts on Partner Brands"
+    ],
+    "ratings": 4.5,
+    "number_of_reviews": 392
+  },
+  {
+    "id": 5,
+    "name": "Eco Living Box",
+    "thumbnail": "https://i.ibb.co/Q75MmsJ9/5.png",
+    "banner": "https://i.ibb.co/Q75MmsJ9/5.png",
+    "frequency": "Bi-Monthly",
+    "price": 39.99,
+    "description": "Live a greener life with eco-friendly lifestyle products, reusable items, and sustainable goods.",
+    "tech_category": "Eco & Lifestyle",
+    "features": [
+      "Zero Waste Tools",
+      "Reusable Alternatives",
+      "Eco-Friendly Products"
+    ],
+    "subscription_benefits": [
+      "Carbon-Neutral Delivery",
+      "Community Eco Tips",
+      "Exclusive Member Challenges"
+    ],
+    "ratings": 4.9,
+    "number_of_reviews": 187
+  },
+  {
+    "id": 6,
+    "name": "Kids Learning Box",
+    "thumbnail": "https://i.ibb.co/Wv8J0Xg4/6.png",
+    "banner": "https://i.ibb.co/Wv8J0Xg4/6.png",
+    "frequency": "Monthly",
+    "price": 34.99,
+    "description": "Boost your child's learning with educational toys, books, and hands-on STEM activities curated by educators.",
+    "tech_category": "Education",
+    "features": [
+      "STEM Toys",
+      "Creative Learning Materials",
+      "Child-Safe Products"
+    ],
+    "subscription_benefits": [
+      "Parent Activity Guides",
+      "Free Access to Online Learning Tools",
+      "Surprise Gifts for Kids"
+    ],
+    "ratings": 4.8,
+    "number_of_reviews": 501
+  }
+]

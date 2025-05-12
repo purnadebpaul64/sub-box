@@ -1,7 +1,7 @@
 import React from "react";
 import logo from "../assets/Subsbox.png";
 import { Link } from "react-router";
-import { FaFacebook, FaInstagramSquare, FaYoutube } from "react-icons/fa";
+import { FaFacebook, FaInstagram, FaYoutube } from "react-icons/fa";
 
 const Footer = () => {
   return (
@@ -12,15 +12,15 @@ const Footer = () => {
           Choose your box, subscribe with ease, and enjoy curated surprises
           every delivery.
         </p>
-        <div className="p-1 border-b-[1px] w-full"></div>
+        <div className="py-2 border-b-[1px] w-full"></div>
         <div className="flex gap-5 font-semibold text-primary">
           <Link>terms and conditions</Link>
           <Link>privacy policy</Link>
         </div>
         <div className="flex gap-3 pt-2">
-          <FaFacebook size={25} />
-          <FaInstagramSquare size={25} />
-          <FaYoutube size={25} />
+          <FaFacebook size={30} color="#10B981" />
+          <FaInstagram size={30} color="#10B981" />
+          <FaYoutube size={30} color="#10B981" />
         </div>
       </div>
     </div>

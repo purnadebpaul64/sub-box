@@ -6,8 +6,10 @@ import { FaFacebook, FaInstagram, FaYoutube } from "react-icons/fa";
 const Footer = () => {
   return (
     <div className="bg-gradient-to-t from-secondary to-white py-8 lg:py-15">
-      <div className="w-11/12 mx-auto flex flex-col lg:items-center gap-2">
-        <img className="w-3/6 lg:w-2/6" src={logo} alt="" />
+      <div className="w-11/12 mx-auto flex flex-col md:items-center gap-2">
+        <Link to={"/"}>
+          <img className="mx-auto w-3/6 md:w-3/6" src={logo} alt="" />
+        </Link>
         <p>
           Choose your box, subscribe with ease, and enjoy curated surprises
           every delivery.

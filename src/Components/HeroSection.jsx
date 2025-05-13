@@ -3,7 +3,7 @@ import Slider from "./Slider";
 
 const HeroSection = () => {
   return (
-    <div className=" lg:text-center space-y-4 p-4 lg:py-8 lg:px-10 border-[1px] border-primary rounded-2xl bg-gradient-to-t from-secondary to-white my-5">
+    <div className=" md:text-center space-y-4 p-4 lg:py-8 lg:px-10 border-[1px] border-primary rounded-2xl bg-gradient-to-t from-secondary to-white my-5">
       <h1 className="text-2xl lg:text-5xl font-bold text-primary lg:w-10/12 lg:leading-15 mx-auto">
         Personalized Subscription Boxes Delivered to Your Door
       </h1>

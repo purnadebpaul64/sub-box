@@ -20,3 +20,15 @@
 a.active {
   background-color: #a7f3d0;
 }
+.stats {
+  @apply grid;
+  @apply grid-cols-2;
+  @apply grid-rows-2;
+  @apply gap-3;
+  @apply md:grid-rows-2;
+  @apply lg:grid-rows-1;
+}
+.stat {
+  @apply px-0;
+  @apply md:px-6;
+}

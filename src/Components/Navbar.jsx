@@ -58,7 +58,9 @@ const Navbar = () => {
           </ul>
         </div>
         <div className="navbar-end">
-          <a className="btn btn-secondary text-accent">Login</a>
+          <Link to={"/login"} className="btn btn-secondary text-accent">
+            Login
+          </Link>
         </div>
       </div>
     </div>

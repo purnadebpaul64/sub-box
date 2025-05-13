@@ -3,6 +3,7 @@ import HomePage from "../Pages/HomePage";
 import Layout from "../Layout/Layout";
 import SubsDetails from "../Components/SubsDetails";
 import ErrorPage from "../Pages/ErrorPage";
+import Login from "../Components/Login";
 
 const router = createBrowserRouter([
   {
@@ -24,6 +25,10 @@ const router = createBrowserRouter([
   {
     path: "*",
     Component: ErrorPage,
+  },
+  {
+    path: "/login",
+    Component: Login,
   },
 ]);
 

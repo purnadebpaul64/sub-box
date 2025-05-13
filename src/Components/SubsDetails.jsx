@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { FaStar } from "react-icons/fa";
 import { SiTicktick } from "react-icons/si";
 import { useLoaderData, useParams } from "react-router";
@@ -20,13 +20,35 @@ const SubsDetails = () => {
     number_of_reviews,
   } = idData;
 
+  const [review, setReview] = useState("");
+  const [rating, setRating] = useState("");
+  const [error, setError] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const review = form.review.value;
+    const rat = form.rat.value;
+    const numericRating = Number(rat);
+
+    if (review.length === 0) {
+      setError("Please enter a review.");
+    } else if (!numericRating || numericRating < 1 || numericRating > 5) {
+      setError("Rating must be a number between 1 and 5.");
+    } else {
+      setError("");
+      setReview(review);
+      setRating(numericRating);
+    }
+  };
+
   return (
     <div>
-      <div className="p-2 md:p-8 bg-gradient-to-t from-secondary to-base-100 rounded-2xl text-center border-[1px] border-primary my-5">
+      <section className="p-2 md:p-8 bg-gradient-to-t from-secondary to-base-100 rounded-2xl text-center border-[1px] border-primary my-5">
         <h1 className="text-primary font-bold text-3xl">{name}</h1>
         <p className="text-sm md:text-base">{description}</p>
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center mt-5 md:mt-15">
+      </section>
+      <section className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center mt-5 md:mt-15">
         <div className="md:col-span-5">
           <img className="rounded-2xl" src={thumbnail} alt="" />
         </div>
@@ -82,7 +104,54 @@ const SubsDetails = () => {
             </div>
           </div>
         </div>
-      </div>
+      </section>
+      {/*  */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-12 items-center">
+        <div>
+          <h3 className="text-xl font-bold pb-4">Leave a Review</h3>
+
+          <form onSubmit={handleSubmit}>
+            <textarea
+              rows="4"
+              placeholder="Write your review..."
+              name="review"
+              className="w-full p-3 mb-3 border-1 border-"
+            />
+
+            <input
+              type="number"
+              placeholder="Rating (1-5)"
+              name="rat"
+              className="w-full p-3 mb-3 border-1 border-"
+              min="1"
+              max="5"
+            />
+
+            <button type="submit" className="btn btn-primary">
+              Submit Review
+            </button>
+          </form>
+
+          {error && <p className="text-red-500 mt-3">{error}</p>}
+        </div>
+        {review && (
+          <div className="text-xl font-medium p-2 border-1 border-accent rounded-2xl">
+            <div>{review && <p>{review}</p>}</div>
+            <div>
+              {rating && (
+                <div className="flex items-center gap-1 text-yellow-500">
+                  {Array.from({ length: rating }, (_, i) => (
+                    <FaStar key={i} />
+                  ))}
+                  <span className="text-accent font-medium ml-2 ">
+                    {rating}
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </section>
     </div>
   );
 };

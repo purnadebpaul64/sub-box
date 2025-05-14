@@ -60,16 +60,25 @@ const Navbar = () => {
             <NavLink to={"/"} className="px-3 py-1.5 rounded-md">
               Home
             </NavLink>
-            <NavLink to={"/fad"} className="px-3 py-1.5">
-              dfasdf
-            </NavLink>
-            <NavLink to={"/fff"} className="px-3 py-1.5">
-              adda
-            </NavLink>
+            {user && (
+              <NavLink to={"/my-profile"} className="px-3 py-1.5 rounded-md">
+                My Profile
+              </NavLink>
+            )}
           </ul>
         </div>
-        <div className="navbar-end">
-          {user && user.email}
+        <div className="navbar-end flex gap-3">
+          {user && (
+            <div className="tooltip tooltip-bottom" data-tip={user.displayName}>
+              <div className="">
+                <img
+                  className="w-10 h-10 rounded-full"
+                  src={user.photoURL}
+                  alt=""
+                />
+              </div>
+            </div>
+          )}
           {user ? (
             <button
               onClick={handleLogout}

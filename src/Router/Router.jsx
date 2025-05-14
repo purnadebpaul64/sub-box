@@ -6,6 +6,8 @@ import ErrorPage from "../Pages/ErrorPage";
 import Login from "../Components/Login";
 import AuthLayout from "../Layout/AuthLayout";
 import Registration from "../Components/Registration";
+import MyProfile from "../Pages/MyProfile";
+import PrivateRoute from "../Providers/PrivateRoute";
 
 const router = createBrowserRouter([
   {
@@ -19,8 +21,20 @@ const router = createBrowserRouter([
       },
       {
         path: "/subscription/:id",
-        element: <SubsDetails></SubsDetails>,
+        element: (
+          <PrivateRoute>
+            <SubsDetails></SubsDetails>
+          </PrivateRoute>
+        ),
         loader: () => fetch("/boxdata.json"),
+      },
+      {
+        path: "/my-profile",
+        element: (
+          <PrivateRoute>
+            <MyProfile></MyProfile>
+          </PrivateRoute>
+        ),
       },
     ],
   },

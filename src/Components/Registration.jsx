@@ -1,10 +1,11 @@
 import React, { use, useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../Providers/AuthProviders";
 
 const Registration = () => {
-  const { createUser, setUser } = use(AuthContext);
+  const navigate = useNavigate();
+  const { createUser, setUser, updateUser } = use(AuthContext);
   const [showPass, setShowPass] = useState(false);
   const [passError, setPassError] = useState([]);
   const handleRegister = (e) => {
@@ -35,7 +36,15 @@ const Registration = () => {
     createUser(email, pass)
       .then((result) => {
         const user = result.user;
-        setUser(user);
+        updateUser({ displayName: name, photoURL: photo })
+          .then(() => {
+            setUser({ ...user, displayName: name, photoURL: photo });
+            navigate("/");
+          })
+          .catch((error) => {
+            console.log(error);
+            setUser(user);
+          });
       })
       .catch((error) => {
         const errorCode = error.code;

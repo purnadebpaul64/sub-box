@@ -1,8 +1,10 @@
-import React, { useState } from "react";
+import React, { use, useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { Link } from "react-router";
+import { AuthContext } from "../Providers/AuthProviders";
 
 const Registration = () => {
+  const { createUser, setUser } = use(AuthContext);
   const [showPass, setShowPass] = useState(false);
   const [passError, setPassError] = useState([]);
   const handleRegister = (e) => {
@@ -29,6 +31,17 @@ const Registration = () => {
       setPassError(errors);
       return;
     }
+
+    createUser(email, pass)
+      .then((result) => {
+        const user = result.user;
+        setUser(user);
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        alert(errorMessage);
+      });
   };
   return (
     <div className="py-18 flex justify-center items-center">
@@ -88,8 +101,8 @@ const Registration = () => {
         {/* Show password validation errors */}
         {passError.length > 0 && (
           <ul className="text-red-500 list-disc list-inside mt-2">
-            {passError.map((err, idx) => (
-              <li key={idx}>{err}</li>
+            {passError.map((err, i) => (
+              <li key={i}>{err}</li>
             ))}
           </ul>
         )}

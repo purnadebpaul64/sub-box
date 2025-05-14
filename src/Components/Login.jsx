@@ -1,22 +1,54 @@
-import React, { useState } from "react";
+import React, { use, useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
+import { AuthContext } from "../Providers/AuthProviders";
 
 const Login = () => {
+  const { signIn } = use(AuthContext);
   const [showPass, setShowPass] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const handleLogin = (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const email = form.email.value;
+    const password = form.pass.value;
+
+    signIn(email, password)
+      .then((result) => {
+        const user = result.user;
+        navigate(`${location.state ? location.state : "/"}`);
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        alert(errorCode, errorMessage);
+      });
+  };
   return (
     <div className="py-18 flex justify-center items-center">
-      <form className="fieldset bg-base-200 border-primary rounded-box w-sm border p-4">
+      <form
+        onSubmit={handleLogin}
+        className="fieldset bg-base-200 border-primary rounded-box w-sm border p-4"
+      >
         <legend className="fieldset-legend justify-center text-xl font-bold">
           Login
         </legend>
 
         <label className="label font-semibold">Email</label>
-        <input type="email" className="input w-full" placeholder="Email" />
+        <input
+          type="email"
+          className="input w-full"
+          placeholder="Email"
+          name="email"
+          required
+        />
 
         <label className="label font-semibold">Password</label>
         <div className="relative">
           <input
+            name="pass"
+            required
             type={showPass ? "text" : "password"}
             className="input w-full"
             placeholder="Password"
@@ -34,7 +66,9 @@ const Login = () => {
           <a className="link link-hover">Forgot password?</a>
         </div>
 
-        <button className="btn btn-neutral mt-4">Login</button>
+        <button type="submit" className="btn btn-neutral mt-4">
+          Login
+        </button>
         <div className="divider">OR</div>
         <button className="btn bg-white text-black border-[#e5e5e5]">
           <svg

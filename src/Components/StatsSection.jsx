@@ -58,7 +58,7 @@ const StatsSection = () => {
             Countries Delivered To
           </div>
           <div className="stat-value">
-            <CountUp start={0} end={30} duration={3} suffix="+"></CountUp>
+            <CountUp end={30} duration={5} suffix="+"></CountUp>
           </div>
           <div className="stat-desc">Shows international reach</div>
         </div>

@@ -1,8 +1,19 @@
-import React from "react";
 import { Link, NavLink } from "react-router";
 import logo from "../assets/Subsbox.png";
+import { use } from "react";
+import { AuthContext } from "../Providers/AuthProviders";
 
 const Navbar = () => {
+  const { user, logOut } = use(AuthContext);
+  const handleLogout = () => {
+    logOut()
+      .then(() => {
+        alert("Loged out successfully");
+      })
+      .catch((error) => {
+        alert(error);
+      });
+  };
   return (
     <div>
       <div className="navbar">
@@ -58,9 +69,22 @@ const Navbar = () => {
           </ul>
         </div>
         <div className="navbar-end">
-          <Link to={"/auth/login"} className="btn btn-secondary text-accent">
-            Login
-          </Link>
+          {user && user.email}
+          {user ? (
+            <button
+              onClick={handleLogout}
+              className="btn btn-secondary text-accent font-bold"
+            >
+              Logout
+            </button>
+          ) : (
+            <Link
+              to={"/auth/login"}
+              className="btn btn-secondary text-accent font-bold"
+            >
+              Login
+            </Link>
+          )}
         </div>
       </div>
     </div>

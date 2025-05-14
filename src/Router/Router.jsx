@@ -4,6 +4,8 @@ import Layout from "../Layout/Layout";
 import SubsDetails from "../Components/SubsDetails";
 import ErrorPage from "../Pages/ErrorPage";
 import Login from "../Components/Login";
+import AuthLayout from "../Layout/AuthLayout";
+import Registration from "../Components/Registration";
 
 const router = createBrowserRouter([
   {
@@ -27,8 +29,22 @@ const router = createBrowserRouter([
     Component: ErrorPage,
   },
   {
-    path: "/login",
-    Component: Login,
+    path: "/auth",
+    Component: AuthLayout,
+    children: [
+      {
+        path: "/auth",
+        Component: Login,
+      },
+      {
+        path: "/auth/login",
+        Component: Login,
+      },
+      {
+        path: "/auth/registration",
+        Component: Registration,
+      },
+    ],
   },
 ]);
 

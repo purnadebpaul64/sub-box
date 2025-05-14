@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import logo from "../assets/Subsbox.png";
 
 const Navbar = () => {
@@ -45,20 +45,20 @@ const Navbar = () => {
           </Link>
         </div>
         <div className="navbar-center hidden lg:flex">
-          <ul className="menu menu-horizontal gap-6 px-1 font-bold">
-            <Link to={"/"} className="px-3 py-1.5">
+          <ul className="menu menu-horizontal gap-3 px-1 font-bold">
+            <NavLink to={"/"} className="px-3 py-1.5 rounded-md">
               Home
-            </Link>
-            <Link to={"/fad"} className="px-3 py-1.5">
-              Home
-            </Link>
-            <Link to={"/fff"} className="px-3 py-1.5">
-              Home
-            </Link>
+            </NavLink>
+            <NavLink to={"/fad"} className="px-3 py-1.5">
+              dfasdf
+            </NavLink>
+            <NavLink to={"/fff"} className="px-3 py-1.5">
+              adda
+            </NavLink>
           </ul>
         </div>
         <div className="navbar-end">
-          <Link to={"/login"} className="btn btn-secondary text-accent">
+          <Link to={"/auth/login"} className="btn btn-secondary text-accent">
             Login
           </Link>
         </div>

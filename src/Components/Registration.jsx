@@ -4,9 +4,38 @@ import { Link } from "react-router";
 
 const Registration = () => {
   const [showPass, setShowPass] = useState(false);
+  const [passError, setPassError] = useState([]);
+  const handleRegister = (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const name = form.name.value;
+    const email = form.email.value;
+    const pass = form.password.value;
+    const photo = form.photo.value;
+
+    setPassError("");
+    const errors = [];
+    if (!/[A-Z]/.test(pass)) {
+      errors.push("Password must contain at least one uppercase letter.");
+    }
+    if (!/[a-z]/.test(pass)) {
+      errors.push("Password must contain at least one lowercase letter.");
+    }
+    if (pass.length < 6) {
+      errors.push("Password must be at least 6 characters long.");
+    }
+
+    if (errors.length > 0) {
+      setPassError(errors);
+      return;
+    }
+  };
   return (
     <div className="py-18 flex justify-center items-center">
-      <form className="fieldset bg-base-200 border-primary rounded-box w-sm border p-4">
+      <form
+        onSubmit={handleRegister}
+        className="fieldset bg-base-200 border-primary rounded-box w-sm border p-4"
+      >
         <legend className="fieldset-legend justify-center text-xl font-bold">
           Registration
         </legend>
@@ -17,6 +46,7 @@ const Registration = () => {
           type="text"
           className="input w-full"
           placeholder="Your Name"
+          required
         />
 
         <label className="label font-semibold">Email</label>
@@ -25,6 +55,7 @@ const Registration = () => {
           type="email"
           className="input w-full"
           placeholder="Email"
+          required
         />
 
         <label className="label font-semibold">PhotoURL</label>
@@ -42,6 +73,7 @@ const Registration = () => {
             type={showPass ? "text" : "password"}
             className="input w-full "
             placeholder="Password"
+            required
           />
           <div
             onClick={() => {
@@ -53,7 +85,18 @@ const Registration = () => {
           </div>
         </div>
 
-        <button className="btn btn-neutral mt-4">Register</button>
+        {/* Show password validation errors */}
+        {passError.length > 0 && (
+          <ul className="text-red-500 list-disc list-inside mt-2">
+            {passError.map((err, idx) => (
+              <li key={idx}>{err}</li>
+            ))}
+          </ul>
+        )}
+
+        <button type="submit" className="btn btn-neutral mt-4">
+          Register
+        </button>
         <div className="divider">OR</div>
         <button className="btn bg-white text-black border-[#e5e5e5]">
           <svg

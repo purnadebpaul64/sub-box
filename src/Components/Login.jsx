@@ -1,13 +1,16 @@
-import React, { use, useState } from "react";
+import React, { use, useRef, useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../Providers/AuthProviders";
+import { sendPasswordResetEmail } from "firebase/auth";
+import { auth } from "../Providers/AuthProviders";
 
 const Login = () => {
   const { signIn } = use(AuthContext);
   const [showPass, setShowPass] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const emailRef = useRef();
   const handleLogin = (e) => {
     e.preventDefault();
     const form = e.target;
@@ -23,6 +26,19 @@ const Login = () => {
         const errorCode = error.code;
         const errorMessage = error.message;
         alert(errorCode, errorMessage);
+      });
+  };
+
+  const handleForgetPass = () => {
+    const email = emailRef.current.value;
+    sendPasswordResetEmail(auth, email)
+      .then(() => {
+        alert("Password reset email sent!");
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        alert(errorMessage);
       });
   };
   return (
@@ -42,6 +58,7 @@ const Login = () => {
           placeholder="Email"
           name="email"
           required
+          ref={emailRef}
         />
 
         <label className="label font-semibold">Password</label>
@@ -62,7 +79,7 @@ const Login = () => {
             {showPass ? <FaEye /> : <FaEyeSlash />}
           </div>
         </div>
-        <div>
+        <div onClick={handleForgetPass}>
           <a className="link link-hover">Forgot password?</a>
         </div>
 

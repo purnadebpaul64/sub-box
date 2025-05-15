@@ -27,7 +27,7 @@ const MyProfile = () => {
         See Your Profile
       </h1>
       <div className="divider"></div>
-      <div>
+      <div className="w-11/12">
         <p className="text-lg">
           <span className="font-semibold">Display Name :</span>{" "}
           {user.displayName}
@@ -43,7 +43,7 @@ const MyProfile = () => {
       <div className="mt-5">
         <form
           onSubmit={handleUserUpdate}
-          className="fieldset bg-base-200 border-primary rounded-box w-sm border p-4"
+          className="fieldset bg-base-200 border-primary rounded-box md:w-sm border p-4"
         >
           <legend className="fieldset-legend justify-center text-xl font-bold">
             Update Profile

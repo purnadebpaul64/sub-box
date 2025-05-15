@@ -43,12 +43,11 @@ const Navbar = () => {
               <Link to={"/"} className="px-3 py-1.5">
                 Home
               </Link>
-              <Link to={"/fad"} className="px-3 py-1.5">
-                Home
-              </Link>
-              <Link to={"/fff"} className="px-3 py-1.5">
-                Home
-              </Link>
+              {user && (
+                <NavLink to={"/my-profile"} className="px-3 py-1.5 rounded-md">
+                  My Profile
+                </NavLink>
+              )}
             </ul>
           </div>
           <Link to={"/"} className="w-3/6 lg:w-2/6">

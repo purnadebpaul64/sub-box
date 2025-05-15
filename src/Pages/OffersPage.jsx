@@ -1,6 +1,7 @@
 import React from "react";
 import { useLoaderData } from "react-router";
 import OfferCard from "../Components/OfferCard";
+import { Helmet } from "react-helmet-async";
 
 const OffersPage = () => {
   const data = useLoaderData();
@@ -8,6 +9,9 @@ const OffersPage = () => {
 
   return (
     <div className="space-y-5 my-12">
+      <Helmet>
+        <title>Offers</title>
+      </Helmet>
       <div className="flex justify-center">
         <h1 className="text-3xl font-semibold text-primary">
           Todays Exciting Offers

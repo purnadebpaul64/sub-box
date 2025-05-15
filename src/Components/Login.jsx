@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../Providers/AuthProviders";
 import { sendPasswordResetEmail } from "firebase/auth";
 import { auth } from "../Providers/AuthProviders";
+import { Helmet } from "react-helmet-async";
 
 const Login = () => {
   const { signIn } = use(AuthContext);
@@ -43,6 +44,9 @@ const Login = () => {
   };
   return (
     <div className="py-18 flex justify-center items-center">
+      <Helmet>
+        <title>SubBox | Login</title>
+      </Helmet>
       <form
         onSubmit={handleLogin}
         className="fieldset bg-base-200 border-primary rounded-box w-sm border p-4"

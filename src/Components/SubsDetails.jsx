@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { FaStar } from "react-icons/fa";
 import { SiTicktick } from "react-icons/si";
 import { Link, useLoaderData, useParams } from "react-router";
@@ -44,6 +45,9 @@ const SubsDetails = () => {
 
   return (
     <div>
+      <Helmet>
+        <title>Subscription Details | {name}</title>
+      </Helmet>
       <section className="p-2 md:p-8 bg-gradient-to-t from-secondary to-base-100 rounded-2xl text-center border-[1px] border-primary my-5">
         <h1 className="text-primary font-bold text-3xl">{name}</h1>
         <p className="text-sm md:text-base">{description}</p>

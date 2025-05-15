@@ -2,6 +2,7 @@ import React, { use, useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../Providers/AuthProviders";
+import { Helmet } from "react-helmet-async";
 
 const Registration = () => {
   const navigate = useNavigate();
@@ -54,6 +55,9 @@ const Registration = () => {
   };
   return (
     <div className="py-18 flex justify-center items-center">
+      <Helmet>
+        <title>SubBox | Register</title>
+      </Helmet>
       <form
         onSubmit={handleRegister}
         className="fieldset bg-base-200 border-primary rounded-box w-sm border p-4"

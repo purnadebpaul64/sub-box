@@ -2,13 +2,13 @@ import React, { use, useRef, useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../Providers/AuthProviders";
-import { sendPasswordResetEmail } from "firebase/auth";
+import { GoogleAuthProvider, sendPasswordResetEmail } from "firebase/auth";
 import { auth } from "../Providers/AuthProviders";
 import { Helmet } from "react-helmet-async";
 import { toast } from "react-toastify";
 
 const Login = () => {
-  const { signIn } = use(AuthContext);
+  const { signIn, googleSignIn, updateUser, setUser } = use(AuthContext);
   const [showPass, setShowPass] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -42,7 +42,26 @@ const Login = () => {
       .catch((error) => {
         const errorCode = error.code;
         const errorMessage = error.message;
-        alert(errorMessage);
+        toast.error(errorMessage);
+      });
+  };
+
+  const handleGoogleSignIn = () => {
+    googleSignIn()
+      .then((result) => {
+        const credential = GoogleAuthProvider.credentialFromResult(result);
+        const token = credential.accessToken;
+        const user = result.user;
+        setUser(user);
+        navigate(`${location.state ? location.state : "/"}`);
+        toast.success("Loged in");
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        const email = error.customData.email;
+        const credential = GoogleAuthProvider.credentialFromError(error);
+        toast.error(errorMessage);
       });
   };
   return (
@@ -94,7 +113,10 @@ const Login = () => {
           Login
         </button>
         <div className="divider">OR</div>
-        <button className="btn bg-white text-black border-[#e5e5e5]">
+        <button
+          onClick={handleGoogleSignIn}
+          className="btn bg-white text-black border-[#e5e5e5]"
+        >
           <svg
             aria-label="Google logo"
             width="16"

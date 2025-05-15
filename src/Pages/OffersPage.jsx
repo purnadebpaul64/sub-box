@@ -18,7 +18,7 @@ const OffersPage = () => {
         </h1>
       </div>
       <div className="border-b-2 border-dashed border-accent p-1"></div>
-      <div className="grid grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {offerData.map((singleData) => (
           <OfferCard key={singleData.id} singleData={singleData}></OfferCard>
         ))}

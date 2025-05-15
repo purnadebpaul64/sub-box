@@ -7,7 +7,7 @@ import { toast } from "react-toastify";
 
 const Registration = () => {
   const navigate = useNavigate();
-  const { createUser, setUser, updateUser } = use(AuthContext);
+  const { createUser, setUser, updateUser, googleSignIn } = use(AuthContext);
   const [showPass, setShowPass] = useState(false);
   const [passError, setPassError] = useState([]);
   const handleRegister = (e) => {
@@ -127,7 +127,12 @@ const Registration = () => {
           Register
         </button>
         <div className="divider">OR</div>
-        <button className="btn bg-white text-black border-[#e5e5e5]">
+        <button
+          onClick={() => {
+            googleSignIn();
+          }}
+          className="btn bg-white text-black border-[#e5e5e5]"
+        >
           <svg
             aria-label="Google logo"
             width="16"

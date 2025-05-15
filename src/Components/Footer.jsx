@@ -1,7 +1,13 @@
 import React from "react";
 import logo from "../assets/Subsbox.png";
 import { Link } from "react-router";
-import { FaFacebook, FaInstagram, FaYoutube } from "react-icons/fa";
+import {
+  FaFacebook,
+  FaGithub,
+  FaInstagram,
+  FaLinkedin,
+  FaYoutube,
+} from "react-icons/fa";
 
 const Footer = () => {
   return (
@@ -15,14 +21,26 @@ const Footer = () => {
           every delivery.
         </p>
         <div className="py-2 border-b-[1px] w-full"></div>
-        <div className="flex gap-5 font-semibold text-primary">
+        <div className="flex justify-center gap-5 font-semibold text-primary">
           <Link>terms and conditions</Link>
           <Link>privacy policy</Link>
         </div>
-        <div className="flex gap-3 pt-2">
-          <FaFacebook size={30} color="#10B981" />
-          <FaInstagram size={30} color="#10B981" />
-          <FaYoutube size={30} color="#10B981" />
+        <div className="flex justify-center gap-3 pt-2">
+          <a
+            href="https://www.facebook.com/sanju.paul.58118774"
+            target="_blank"
+          >
+            <FaFacebook size={30} color="#10B981" />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/purna-deb-paul-65735935b/"
+            target="_blank"
+          >
+            <FaLinkedin size={30} color="#10B981" />
+          </a>
+          <a href="https://github.com/purnadebpaul64" target="_blank">
+            <FaGithub size={30} color="#10B981" />
+          </a>
         </div>
       </div>
     </div>

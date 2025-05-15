@@ -1,9 +1,12 @@
 import React, { createContext, useEffect, useState } from "react";
+
 import {
   createUserWithEmailAndPassword,
   getAuth,
+  GoogleAuthProvider,
   onAuthStateChanged,
   signInWithEmailAndPassword,
+  signInWithPopup,
   signOut,
   updateProfile,
 } from "firebase/auth";
@@ -18,6 +21,23 @@ const AuthProviders = ({ children }) => {
     return createUserWithEmailAndPassword(auth, email, password);
   };
 
+  const updateUser = (updatedData) => {
+    return updateProfile(auth.currentUser, updatedData);
+  };
+
+  const signIn = (email, password) => {
+    return signInWithEmailAndPassword(auth, email, password);
+  };
+
+  const googleProvider = new GoogleAuthProvider();
+  const googleSignIn = () => {
+    return signInWithPopup(auth, googleProvider);
+  };
+
+  const logOut = () => {
+    return signOut(auth);
+  };
+
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
@@ -28,18 +48,6 @@ const AuthProviders = ({ children }) => {
     };
   }, []);
 
-  const updateUser = (updatedData) => {
-    return updateProfile(auth.currentUser, updatedData);
-  };
-
-  const signIn = (email, password) => {
-    return signInWithEmailAndPassword(auth, email, password);
-  };
-
-  const logOut = () => {
-    return signOut(auth);
-  };
-
   const authData = {
     user,
     setUser,
@@ -49,6 +57,7 @@ const AuthProviders = ({ children }) => {
     updateUser,
     loading,
     setLoading,
+    googleSignIn,
   };
 
   return <AuthContext value={authData}>{children}</AuthContext>;

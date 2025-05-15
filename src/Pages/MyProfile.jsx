@@ -2,6 +2,7 @@ import React, { use } from "react";
 import { AuthContext } from "../Providers/AuthProviders";
 import { useNavigate } from "react-router";
 import { Helmet } from "react-helmet-async";
+import toast from "daisyui/components/toast";
 
 const MyProfile = () => {
   const navigate = useNavigate();
@@ -17,7 +18,7 @@ const MyProfile = () => {
         // navigate("/");
       })
       .catch((error) => {
-        console.log(error);
+        toast.error(error);
         setUser(user);
       });
   };

@@ -32,3 +32,5 @@ a.active {
   @apply px-0;
   @apply md:px-6;
 }
+
+@import "react-toastify/dist/ReactToastify.css";

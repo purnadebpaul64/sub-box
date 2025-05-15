@@ -2,6 +2,7 @@ import { Link, NavLink, useNavigation } from "react-router";
 import logo from "../assets/Subsbox.png";
 import { use } from "react";
 import { AuthContext } from "../Providers/AuthProviders";
+import { toast } from "react-toastify";
 
 const Navbar = () => {
   const { state } = useNavigation();
@@ -9,10 +10,10 @@ const Navbar = () => {
   const handleLogout = () => {
     logOut()
       .then(() => {
-        alert("Loged out successfully");
+        toast.success("Loged out successfully");
       })
       .catch((error) => {
-        alert(error);
+        toast.error(error);
       });
   };
   return (

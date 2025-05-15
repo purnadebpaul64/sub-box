@@ -5,6 +5,7 @@ import { AuthContext } from "../Providers/AuthProviders";
 import { sendPasswordResetEmail } from "firebase/auth";
 import { auth } from "../Providers/AuthProviders";
 import { Helmet } from "react-helmet-async";
+import { toast } from "react-toastify";
 
 const Login = () => {
   const { signIn } = use(AuthContext);
@@ -22,11 +23,13 @@ const Login = () => {
       .then((result) => {
         const user = result.user;
         navigate(`${location.state ? location.state : "/"}`);
+        toast.success("Loged in");
       })
       .catch((error) => {
         const errorCode = error.code;
         const errorMessage = error.message;
-        alert(errorCode, errorMessage);
+        // alert(errorCode, errorMessage);
+        toast.error(errorMessage);
       });
   };
 
@@ -34,7 +37,7 @@ const Login = () => {
     const email = emailRef.current.value;
     sendPasswordResetEmail(auth, email)
       .then(() => {
-        alert("Password reset email sent!");
+        toast.success("Password reset email sent!");
       })
       .catch((error) => {
         const errorCode = error.code;

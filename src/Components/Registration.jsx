@@ -3,6 +3,7 @@ import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../Providers/AuthProviders";
 import { Helmet } from "react-helmet-async";
+import { toast } from "react-toastify";
 
 const Registration = () => {
   const navigate = useNavigate();
@@ -41,16 +42,18 @@ const Registration = () => {
           .then(() => {
             setUser({ ...user, displayName: name, photoURL: photo });
             navigate("/");
+            toast.success("Profile Created Successfully");
           })
           .catch((error) => {
-            console.log(error);
+            // console.log(error);
+            toast.error(error);
             setUser(user);
           });
       })
       .catch((error) => {
         const errorCode = error.code;
         const errorMessage = error.message;
-        alert(errorMessage);
+        toast.error(errorMessage);
       });
   };
   return (

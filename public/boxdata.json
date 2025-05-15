@@ -19,7 +19,9 @@
       "Early Access to Product Releases"
     ],
     "ratings": 4.8,
-    "number_of_reviews": 315
+    "number_of_reviews": 315,
+    "offers": false,
+    "offer_price": ""
   },
   {
     "id": 2,
@@ -41,7 +43,9 @@
       "Loyalty Reward Points"
     ],
     "ratings": 4.6,
-    "number_of_reviews": 420
+    "number_of_reviews": 420,
+    "offers": false,
+    "offer_price": ""
   },
   {
     "id": 3,
@@ -63,7 +67,9 @@
       "Exclusive Discounts on Fitness Brands"
     ],
     "ratings": 4.7,
-    "number_of_reviews": 278
+    "number_of_reviews": 278,
+    "offers": true,
+    "offer_price": 49.99
   },
   {
     "id": 4,
@@ -81,7 +87,9 @@
       "VIP Discounts on Partner Brands"
     ],
     "ratings": 4.5,
-    "number_of_reviews": 392
+    "number_of_reviews": 392,
+    "offers": false,
+    "offer_price": ""
   },
   {
     "id": 5,
@@ -103,7 +111,9 @@
       "Exclusive Member Challenges"
     ],
     "ratings": 4.9,
-    "number_of_reviews": 187
+    "number_of_reviews": 187,
+    "offers": false,
+    "offer_price": ""
   },
   {
     "id": 6,
@@ -125,6 +135,8 @@
       "Surprise Gifts for Kids"
     ],
     "ratings": 4.8,
-    "number_of_reviews": 501
+    "number_of_reviews": 501,
+    "offers": true,
+    "offer_price": 29.99
   }
 ]

@@ -1,9 +1,10 @@
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useNavigation } from "react-router";
 import logo from "../assets/Subsbox.png";
 import { use } from "react";
 import { AuthContext } from "../Providers/AuthProviders";
 
 const Navbar = () => {
+  const { state } = useNavigation();
   const { user, logOut } = use(AuthContext);
   const handleLogout = () => {
     logOut()
@@ -40,12 +41,17 @@ const Navbar = () => {
               tabIndex={0}
               className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
             >
-              <Link to={"/"} className="px-3 py-1.5">
+              <NavLink to={"/"} className="px-3 py-1.5">
                 Home
-              </Link>
+              </NavLink>
               {user && (
                 <NavLink to={"/my-profile"} className="px-3 py-1.5 rounded-md">
                   My Profile
+                </NavLink>
+              )}
+              {user && (
+                <NavLink to={"/offers"} className="px-3 py-1.5 rounded-md">
+                  Today Offers
                 </NavLink>
               )}
             </ul>
@@ -64,12 +70,17 @@ const Navbar = () => {
                 My Profile
               </NavLink>
             )}
+            {user && (
+              <NavLink to={"/offers"} className="px-3 py-1.5 rounded-md">
+                Today Offers
+              </NavLink>
+            )}
           </ul>
         </div>
         <div className="navbar-end flex gap-3">
           {user && (
             <div className="tooltip tooltip-bottom" data-tip={user.displayName}>
-              <div className="">
+              <div>
                 <img
                   className="w-10 h-10 rounded-full"
                   src={user.photoURL}

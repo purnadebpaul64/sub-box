@@ -8,6 +8,7 @@ import AuthLayout from "../Layout/AuthLayout";
 import Registration from "../Components/Registration";
 import MyProfile from "../Pages/MyProfile";
 import PrivateRoute from "../Providers/PrivateRoute";
+import OffersPage from "../Pages/OffersPage";
 
 const router = createBrowserRouter([
   {
@@ -35,6 +36,15 @@ const router = createBrowserRouter([
             <MyProfile></MyProfile>
           </PrivateRoute>
         ),
+      },
+      {
+        path: "/offers",
+        element: (
+          <PrivateRoute>
+            <OffersPage></OffersPage>
+          </PrivateRoute>
+        ),
+        loader: () => fetch("/boxdata.json"),
       },
     ],
   },

@@ -22,8 +22,8 @@ const Footer = () => {
         </p>
         <div className="py-2 border-b-[1px] w-full"></div>
         <div className="flex justify-center gap-5 font-semibold text-primary">
-          <Link>terms and conditions</Link>
-          <Link>privacy policy</Link>
+          <Link to={"/termsandcondition"}>terms and conditions</Link>
+          <Link to={"/policy"}>privacy policy</Link>
         </div>
         <div className="flex justify-center gap-3 pt-2">
           <a

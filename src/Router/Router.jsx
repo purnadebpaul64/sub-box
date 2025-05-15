@@ -9,6 +9,8 @@ import Registration from "../Components/Registration";
 import MyProfile from "../Pages/MyProfile";
 import PrivateRoute from "../Providers/PrivateRoute";
 import OffersPage from "../Pages/OffersPage";
+import Terms from "../Pages/Terms";
+import Policy from "../Pages/policy";
 
 const router = createBrowserRouter([
   {
@@ -45,6 +47,14 @@ const router = createBrowserRouter([
           </PrivateRoute>
         ),
         loader: () => fetch("/boxdata.json"),
+      },
+      {
+        path: "/termsandcondition",
+        element: <Terms></Terms>,
+      },
+      {
+        path: "/policy",
+        element: <Policy></Policy>,
       },
     ],
   },
